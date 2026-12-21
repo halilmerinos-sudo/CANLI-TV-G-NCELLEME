@@ -2,6 +2,21 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="NEFES&HALİL KILIÇ">
+<meta name="surum-notlari" content="Tasarım ve yapım imzası güncellendi. Güncelleme adresi hazır geliyor.">
+<script>
+(function(){try{
+ var E='2.2.0';window.__EMB=E;
+ function c(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
+ var u=JSON.parse(localStorage.getItem('ctp_upd')||'null');
+ if(!u||!u.html||c(u.ver,E)<=0)return;
+ var k='ctp_fail_'+u.ver,f=+localStorage.getItem(k)||0;
+ if(f>=2){localStorage.removeItem('ctp_upd');localStorage.removeItem(k);localStorage.setItem('ctp_rb',u.ver);return}
+ localStorage.setItem(k,String(f+1));window.__ctpHalt=1;
+ document.addEventListener('DOMContentLoaded',function(){var fr=document.createElement('iframe');fr.id='ctpUpd';fr.setAttribute('allow','fullscreen; autoplay; picture-in-picture');fr.allowFullscreen=true;
+  fr.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:2147483647;background:#060d1f';fr.srcdoc=u.html;document.body.appendChild(fr);fr.addEventListener('load',function(){try{fr.focus()}catch(e){}})});
+}catch(e){}})();
+</script>
 <title>CANLI TV PRO</title>
 <meta name="claude:search" content="Canlı TV PRO is a Turkish-language live TV and radio player. Browse channels by category, search, save favorites, load your own M3U list and use a radio clock screensaver. Dark and light themes, built for phones, tablets and car screens. Similar to an IPTV player.">
 <meta name="color-scheme" content="dark light">
@@ -267,6 +282,8 @@ body.fsm .vb,body.fsm .hdb{display:none}
 #mp.playing #mpq i{animation-play-state:running}
 body.fsm #bot{display:none}
 @media(max-aspect-ratio:1/1){main{flex-direction:column}#pl{flex:none;height:34vh}#side{flex:1}#bot{flex-direction:column;height:auto}#bn{flex:none;height:12vh}#mp{height:11vh}}
+#imza{flex:none;position:relative;height:3.4vh;min-height:20px;display:flex;align-items:center;justify-content:center;font-size:clamp(9px,1.5vh,14px);letter-spacing:.12em;font-weight:600;color:#9db6e6;text-shadow:0 0 10px #2d8bff88}
+#imza small{position:absolute;right:2vw;letter-spacing:0;font-weight:400;opacity:.7}body.fsm #imza{display:none}#imza span{max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -330,6 +347,7 @@ body.fsm #bot{display:none}
  <div id="rfV"><button id="rfOff" aria-label="Durdur">⏻</button><button id="rfH2" aria-label="Ana program">⌂</button><button id="rfB2" aria-label="Geri">↩</button><button id="rfL2" aria-label="Liste">▢</button><button id="rfVd" aria-label="Sesi kıs">🔉</button><button id="rfVu" aria-label="Sesi aç">🔊</button></div>
  <div id="rfl"><div class="rh"><button id="rfLb" aria-label="Geri">◁</button><input id="rfq" type="search" placeholder="Radyo ara…" autocomplete="off"></div><div id="rfLs"></div></div>
 </div>
+<footer id="imza"><span>TASARIM VE YAPIM: HALİL KILIÇ — BÜTÜN HAKLARA SAHİPTİR</span><small id="ver"></small></footer>
 <div id="osd"></div>
 <div id="toast"></div>
 <input type="file" id="mFile" accept="audio/*,.mp3" multiple hidden>
@@ -368,6 +386,11 @@ body.fsm #bot{display:none}
  <label>Veya bilgisayardan <input type="file" id="sFile" accept="image/*"></label>
  <label>Koyuluk <input type="range" id="sOp" min="0" max="1" step=".05"></label>
  <label>Bulanıklık <input type="range" id="sBl" min="0" max="20"></label>
+ <h3>Güncelleme</h3>
+ <input type="url" id="uUrl" placeholder="Güncelleme adresi (https://…/canli-tv-pro.html veya surum.json)">
+ <label><input type="checkbox" id="uAuto"> Program açılınca otomatik denetle</label>
+ <div class="row"><button id="uChk" class="on">🔄 Güncellemeyi denetle</button><button id="uRb">Eski sürüme dön</button></div>
+ <small id="uInfo" style="color:var(--mt)"></small>
  <h3>Kendi listem</h3>
  <input type="text" id="mUrl" placeholder="M3U adresi (GitHub raw bağlantısı olabilir)">
  <textarea id="mTx" placeholder="veya M3U metnini buraya yapıştırın"></textarea>
@@ -375,6 +398,11 @@ body.fsm #bot{display:none}
  <div class="row"><button id="sPrev">Önizleme</button><button id="sRst">Varsayılana dön</button><button id="sClose" class="on">Kapat</button></div>
 </dialog>
 
+<dialog id="dUp"><h3>Güncelleme bulundu</h3>
+ <div style="display:flex;gap:18px;align-items:center;justify-content:center;font-size:20px;margin:12px 0;text-align:center"><div>Mevcut sürüm<br><b id="uOld"></b></div><span style="font-size:28px">➜</span><div>Yeni sürüm<br><b id="uNew" style="color:var(--ac)"></b></div></div>
+ <p id="uNote" style="white-space:pre-wrap;margin:6px 0"></p><p id="uWarn" style="color:#ffb454;margin:6px 0"></p>
+ <progress id="uBar" style="width:100%;display:none" value="0" max="100"></progress>
+ <div class="row"><button id="uGo" class="on">Güncelle</button><button id="uNo">Vazgeç</button></div></dialog>
 <dialog id="dDg"><h3>Tanı ve hata raporu</h3>
  <textarea id="rep" readonly style="min-height:240px"></textarea>
  <div class="row"><button id="rCp" class="on">Raporu kopyala</button><button id="rCl">Kayıtları temizle</button><button id="rCx">Kapat</button></div>
@@ -385,7 +413,8 @@ body.fsm #bot{display:none}
 <script>
 (function(){
 'use strict';
-var VER='2.0.0',$=function(i){return document.getElementById(i)};
+if(window.__ctpHalt)return;
+var VER='2.2.0',$=function(i){return document.getElementById(i)};
 var TR_M3U='https://iptv-org.github.io/iptv/countries/tr.m3u';
 var RADIO_API='https://de1.api.radio-browser.info/json/stations/search?countrycode=TR&hidebroken=true&order=clickcount&reverse=true&limit=300';
 var HLS_URLS=['https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js','https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js'];
@@ -397,7 +426,8 @@ function ic(n){return'<svg viewBox="0 0 24 24" width="100%" height="100%" fill="
 function fillIcons(){Array.prototype.forEach.call(document.querySelectorAll('[data-ic]'),function(e){e.innerHTML=ic(e.dataset.ic)})}
 function ld(k,d){try{var s=localStorage.getItem('ctp_'+k);return s==null?d:JSON.parse(s)}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem('ctp_'+k,JSON.stringify(v))}catch(e){log('depo','Kayıt yapılamadı')}}
-var S=Object.assign({theme:'dark',color:'',logos:true,big:false,nomo:false,ssAuto:true,ssDelay:60,ssLogo:true,ssName:true,ssSec:true,ssColor:'#ffffff',ssImg:'',ssOp:.4,ssBl:0,cu:{},ssTime:true,ssDate:true,ssTs:100,ssTw:300,keys:true,ssDs:100,ssNs:100,ssDc:'#cfd8e3',ssNc:'#ffd166'},ld('set',{}));
+var S=Object.assign({theme:'dark',color:'',logos:true,big:false,nomo:false,ssAuto:true,ssDelay:60,ssLogo:true,ssName:true,ssSec:true,ssColor:'#ffffff',ssImg:'',ssOp:.4,ssBl:0,cu:{},ssTime:true,ssDate:true,ssTs:100,ssTw:300,keys:true,updUrl:'https://halilmerinos-sudo.github.io/CANLI-TV-G-NCELLEME/',updAuto:false,ssDs:100,ssNs:100,ssDc:'#cfd8e3',ssNc:'#ffd166'},ld('set',{}));
+if(!S.updUrl)S.updUrl='https://halilmerinos-sudo.github.io/CANLI-TV-G-NCELLEME/';
 var favs=ld('favs',[]),bad=ld('bad',{}),last=ld('last',null),custom=ld('custom',[]),cache=ld('cache',[]);
 var chans=[],view=[],cat='Tümü',cur=null,hls=null,tries=0,alt=0,loadTimer=0,userStop=false;
 
@@ -654,6 +684,44 @@ $('vbF').onclick=function(){fs()};
 $('vbS').onclick=function(){if(document.pictureInPictureEnabled&&V.requestPictureInPicture){if(document.pictureInPictureElement)document.exitPictureInPicture();else V.requestPictureInPicture().catch(function(){toast('Küçük pencere açılamadı.')})}else toast('Bu cihaz küçük pencere modunu desteklemiyor.')};
 $('vbC').onclick=function(){var t=V.textTracks;if(t&&t.length){var on=t[0].mode==='showing';for(var i=0;i<t.length;i++)t[i].mode=on?'hidden':'showing';toast(on?'Altyazı kapalı':'Altyazı açık')}else toast('Bu yayında altyazı yok.')};
 (function(){var h='';for(var i=0;i<7;i++)h+='<i style="animation-duration:'+(.5+((i*37)%7)/10)+'s;animation-delay:-'+((i*13)%10)/10+'s"></i>';$('mpq').innerHTML=h})();
+var upN=null;
+function vcmp(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
+function updUrl(u){return String(u||'').trim().replace(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\//,'https://raw.githubusercontent.com/$1/$2/')}
+function bust(u){return u+(u.indexOf('?')>-1?'&':'?')+'_='+Date.now()}
+function reloadTop(){try{(window.top||window).location.reload()}catch(e){location.reload()}}
+function updCheck(silent){var raw=$('uUrl').value.trim()||S.updUrl||'',u=updUrl(raw);
+ if(!/^https?:\/\//i.test(u)){if(!silent)toast('Önce güncelleme adresini yazın (https://…).');return}
+ S.updUrl=raw;sv('set',S);if(!silent){toast('Güncelleme denetleniyor…');$('uChk').disabled=true}
+ fetchT(bust(u),20000).then(function(r){return r.text()}).then(function(t){var info,man=null;
+  if(/^\s*\{/.test(t))man=JSON.parse(t);
+  if(man){info={ver:String(man.surum||man.version||''),notes:man.notlar||man.notes||'',html:null,url:updUrl(man.adres||man.url||''),sha:String(man.sha256||'').toLowerCase()};if(!info.url)throw new Error('surum.json içinde adres yok')}
+  else{var m=t.match(/var VER='(\d[\d.]*)'/);if(!m)throw new Error('Dosyada sürüm bilgisi bulunamadı');var n=t.match(/<meta name="surum-notlari" content="([^"]*)">/);info={ver:m[1],notes:n?n[1]:'',html:t,url:u,sha:''}}
+  if(!info.ver)throw new Error('Sürüm numarası okunamadı');updAsk(info,silent)}).catch(function(e){log('güncelleme',e.message);if(!silent)toast('Denetlenemedi: '+e.message)}).then(function(){$('uChk').disabled=false})}
+function updAsk(info,silent){var c=vcmp(info.ver,VER);
+ if(c===0){if(!silent)toast('Programınız güncel (v'+VER+').');return}
+ upN=info;$('uOld').textContent='v'+VER;$('uNew').textContent='v'+info.ver;$('uNote').textContent=info.notes||'';
+ $('uWarn').textContent=c<0?'Dikkat: Adresteki sürüm, yüklü sürümden daha eski.':(cur&&!$('v').paused?'Not: Yayın çalışıyor. Güncelleme yüklenince program yeniden başlayacak.':'');
+ $('uBar').style.display='none';$('uGo').disabled=false;$('uGo').textContent=c<0?'Yine de yükle':'Güncelle';
+ if($('dSet').open)$('dSet').close();$('dUp').showModal()}
+function updDl(u){return fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);var tot=+r.headers.get('content-length')||0;
+ if(!r.body||!r.body.getReader||!tot||!window.Blob||!Blob.prototype.text)return r.text();
+ var rd=r.body.getReader(),got=0,parts=[];$('uBar').max=tot;
+ function nx(){return rd.read().then(function(x){if(x.done)return new Blob(parts).text();parts.push(x.value);got+=x.value.length;$('uBar').value=got;return nx()})}return nx()})}
+function updChk(html,n){
+ var m=html.match(/var VER='(\d[\d.]*)'/);
+ if(html.length<20000||html.indexOf('CANLI TV PRO')<0||html.indexOf('</html>')<0||!m)throw new Error('Dosya geçerli bir CANLI TV PRO sürümü değil');
+ if(m[1]!==n.ver)throw new Error('Sürüm bilgisi uyuşmuyor ('+m[1]+')');
+ if(!n.sha)return html;
+ if(!(window.crypto&&crypto.subtle&&window.TextEncoder))throw new Error('Dosya doğrulaması bu cihazda yapılamıyor');
+ return crypto.subtle.digest('SHA-256',new TextEncoder().encode(html)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('');if(h!==n.sha)throw new Error('Doğrulama başarısız (sha256 uyuşmuyor)');return html})}
+$('uChk').onclick=function(){updCheck(false)};
+$('uNo').onclick=function(){$('dUp').close()};
+$('uGo').onclick=function(){if(!upN)return;var n=upN;$('uGo').disabled=true;$('uBar').style.display='block';$('uBar').removeAttribute('value');
+ (n.html?Promise.resolve(n.html):updDl(bust(n.url))).then(function(h){return updChk(h,n)}).then(function(html){
+  localStorage.setItem('ctp_upd',JSON.stringify({ver:n.ver,html:html,t:Date.now()}));localStorage.removeItem('ctp_fail_'+n.ver);
+  toast('Güncelleme kaydedildi, program yeniden başlıyor…');setTimeout(reloadTop,900)}).catch(function(e){log('güncelleme',e.message);$('uBar').style.display='none';$('uGo').disabled=false;toast('Yüklenemedi: '+(e.name==='QuotaExceededError'?'depolama dolu':e.message))})};
+$('uRb').onclick=function(){if(!localStorage.getItem('ctp_upd')){toast('Kayıtlı güncelleme yok, zaten ilk sürümdesiniz.');return}
+ if(!ask('Kayıtlı güncelleme silinecek ve ilk sürüme dönülecek.','rb'))return;localStorage.removeItem('ctp_upd');reloadTop()};
 function toggleFav(c){if(/^[mv]:/.test(c.id)){toast('Cihazdaki dosyalar favorilere eklenemez.');return}var sc=$('list').scrollTop;
  if(c.k==='song'||c.k==='artist'){var i=fidx(mfavs,c.id);if(i>-1)mfavs.splice(i,1);else mfavs.push({id:c.id,k:c.k,n:c.n,sub:c.sub,u:c.u,l:c.l,aid:c.aid,c:c.c,u2:''});sv('mfavs',mfavs)}
  else{if(!byId(c.id)){cache.push(c);chans.push(c);saveCache()}var j=favs.indexOf(c.id);if(j>-1)favs.splice(j,1);else favs.push(c.id);sv('favs',favs)}
@@ -781,14 +849,14 @@ $('ss').addEventListener('click',function(){ssHide()});
 function apply(){var d=document.documentElement;cust();d.dataset.t=S.theme;d.dataset.c=S.color;d.dataset.b=S.big?'big':'';
  document.body.classList.toggle('nomo',S.nomo);document.body.classList.toggle('nologo',!S.logos)}
 function fillSet(){$('sCol').value=S.color;$('sLogo').checked=S.logos;$('sBig').checked=S.big;$('sMo').checked=S.nomo;$('sAuto').checked=S.ssAuto;$('sDel').value=S.ssDelay;
- $('sLg').checked=S.ssLogo;$('sNm').checked=S.ssName;$('sSec').checked=S.ssSec;$('sTc').value=S.ssColor;$('sImg').value=S.ssImg.indexOf('data:')===0?'':S.ssImg;$('sOp').value=S.ssOp;$('sKeys').checked=S.keys;$('sBl').value=S.ssBl;$('sDel').value=Math.round(S.ssDelay/6)/10;$('sTh').value=S.theme;$('sTm').checked=S.ssTime;$('sDa').checked=S.ssDate;$('sTs').value=S.ssTs;$('sTw').value=S.ssTw;$('sDs').value=S.ssDs;$('sNs').value=S.ssNs;$('sDc').value=S.ssDc;$('sNc').value=S.ssNc;
+ $('sLg').checked=S.ssLogo;$('sNm').checked=S.ssName;$('sSec').checked=S.ssSec;$('sTc').value=S.ssColor;$('sImg').value=S.ssImg.indexOf('data:')===0?'':S.ssImg;$('sOp').value=S.ssOp;$('sKeys').checked=S.keys;$('uUrl').value=S.updUrl||'';$('uAuto').checked=!!S.updAuto;var bs;try{bs=window.parent!==window&&window.parent.__EMB}catch(e){}$('uInfo').textContent='Çalışan sürüm: v'+VER+(bs&&bs!==VER?' · Dosyadaki ilk sürüm: v'+bs:'');$('sBl').value=S.ssBl;$('sDel').value=Math.round(S.ssDelay/6)/10;$('sTh').value=S.theme;$('sTm').checked=S.ssTime;$('sDa').checked=S.ssDate;$('sTs').value=S.ssTs;$('sTw').value=S.ssTw;$('sDs').value=S.ssDs;$('sNs').value=S.ssNs;$('sDc').value=S.ssDc;$('sNc').value=S.ssNc;
  var cs=getComputedStyle(document.documentElement);[['cAc','ac','--ac'],['cBg','bg','--bg'],['cPn','pn','--pn'],['cTx','tx','--tx']].forEach(function(a){var v=(S.cu&&S.cu[a[1]])||cs.getPropertyValue(a[2]).trim();if(!/^#[0-9a-f]{6}$/i.test(v)){var m=v.match(/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i);v=m?'#'+m[1]+m[1]+m[2]+m[2]+m[3]+m[3]:'#888888'}$(a[0]).value=v})}
 [['cAc','ac'],['cBg','bg'],['cPn','pn'],['cTx','tx']].forEach(function(a){$(a[0]).addEventListener('input',function(){S.cu=S.cu||{};S.cu[a[1]]=this.value;sv('set',S);cust()})});
 $('cRst').onclick=function(){S.cu={};sv('set',S);cust();fillSet();toast('Renkler sıfırlandı.')};
 $('sTh').addEventListener('change',function(){S.cu={};S.theme=this.value;sv('set',S);apply();fillSet()});
 function readSet(nr){S.color=$('sCol').value;S.logos=$('sLogo').checked;S.big=$('sBig').checked;S.nomo=$('sMo').checked;S.ssAuto=$('sAuto').checked;
  S.ssDelay=Math.min(3600,Math.max(10,Math.round((+$('sDel').value||1)*60)));S.ssLogo=$('sLg').checked;S.ssName=$('sNm').checked;S.ssSec=$('sSec').checked;S.ssColor=$('sTc').value;
- var u=$('sImg').value.trim();if(u||S.ssImg.indexOf('data:')!==0)S.ssImg=safeUrl(u);S.ssOp=+$('sOp').value;S.ssBl=+$('sBl').value;S.ssTime=$('sTm').checked;S.ssDate=$('sDa').checked;S.ssTs=+$('sTs').value;S.ssTw=+$('sTw').value;S.keys=$('sKeys').checked;S.ssDs=+$('sDs').value;S.ssNs=+$('sNs').value;S.ssDc=$('sDc').value;S.ssNc=$('sNc').value;S.theme=$('sTh').value;sv('set',S);apply();if(!nr)render()}
+ var u=$('sImg').value.trim();if(u||S.ssImg.indexOf('data:')!==0)S.ssImg=safeUrl(u);S.ssOp=+$('sOp').value;S.ssBl=+$('sBl').value;S.ssTime=$('sTm').checked;S.ssDate=$('sDa').checked;S.ssTs=+$('sTs').value;S.ssTw=+$('sTw').value;S.keys=$('sKeys').checked;S.updUrl=$('uUrl').value.trim();S.updAuto=$('uAuto').checked;S.ssDs=+$('sDs').value;S.ssNs=+$('sNs').value;S.ssDc=$('sDc').value;S.ssNc=$('sNc').value;S.theme=$('sTh').value;sv('set',S);apply();if(!nr)render()}
 $('dSet').addEventListener('change',function(){readSet()});$('dSet').addEventListener('input',function(e){if(e.target.type==='range'||e.target.id==='sTc'||e.target.id==='sDc'||e.target.id==='sNc')readSet(true)});
 $('bSs').onclick=function(){fillSet();$('dSet').showModal()};$('sClose').onclick=function(){readSet();$('dSet').close()};
 $('bTh').onclick=function(){var i=0;THEMES.forEach(function(t,k){if(t[0]===S.theme)i=k});var n=THEMES[(i+1)%THEMES.length];S.theme=n[0];S.cu={};sv('set',S);apply();toast('Tema: '+n[1])};
@@ -823,7 +891,7 @@ $('bUp').onclick=function(){loadAll(true)};
 ['dSet','dDg'].forEach(function(i){$(i).addEventListener('click',function(e){if(e.target===this)this.close()})});
 
 /* ---------- başlangıç ---------- */
-fillIcons();ppUi(false);
+fillIcons();ppUi(false);$('ver').textContent='v'+VER;
 apply();build();
 V.volume=ld('vol',.7);mu();
 if(!cache.length||navigator.onLine)loadAll();
@@ -834,6 +902,10 @@ V.addEventListener('emptied',function(){});
 var _pl=$('bPl').onclick;$('bPl').onclick=function(){if(cur&&!V.src&&!hls&&!userStop){play(cur);return}_pl()};
 /* donma kurtarma: 25 sn ilerlemeyen yayını yeniden dene */
 var lt=0,lc2=0;setInterval(function(){if(!cur||V.paused||userStop)return;if(V.currentTime===lt){if(++lc2>=5){lc2=0;log('yayın','takılma, yeniden bağlanıyor');play(cur)}}else{lt=V.currentTime;lc2=0}},5000);
+try{localStorage.removeItem('ctp_fail_'+VER)}catch(e){}
+try{var rbk=localStorage.getItem('ctp_rb');if(rbk){localStorage.removeItem('ctp_rb');setTimeout(function(){toast('v'+rbk+' açılamadı, önceki sürüme dönüldü.')},1500)}}catch(e){}
+var lvr=ld('lastver',null);if(lvr&&lvr!==VER)setTimeout(function(){toast('Güncellendi: v'+lvr+' ➜ v'+VER)},1500);sv('lastver',VER);
+if(S.updAuto&&S.updUrl&&navigator.onLine)setTimeout(function(){$('uUrl').value=S.updUrl;updCheck(true)},4000);
 })();
 </script>
 </body>
