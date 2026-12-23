@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="author" content="HALİL KILIÇ">
-<meta name="app-version" content="2026.12.23.01">
-<meta name="surum-notlari" content="Birleşik sürüm (2026.12.23.01): Tema/ekran koruyucu ayarlarındaki taşma giderildi, kaydırma çubukları geri getirildi; ayarlara saat, liste, satır ve arama/düğme boyutu ayarları eklendi; listede dokunmatik aşağı-yukarı kaydırma koruması ve tam ekran hata yönetimi düzeltildi. CANLI TV PRO + yerleşik v2.4.0 tek programda.">
+<meta name="app-version" content="2026.12.23.02">
+<meta name="surum-notlari" content="Birleşik sürüm (2026.12.23.02): Tema/ekran koruyucu ayarlarındaki taşma giderildi, kaydırma çubukları geri getirildi; ayarlara saat, liste, satır ve arama/düğme boyutu ayarları eklendi; listede dokunmatik aşağı-yukarı kaydırma koruması ve tam ekran hata yönetimi düzeltildi. CANLI TV PRO + yerleşik v2.4.0 tek programda. Radyo ekranındaki kanal listesi biraz büyütüldü ve yukarıya doğru genişletildi.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <script>
 (function(){try{
- var E='2026.12.23.01';window.__EMB=E;window.__appBoot={builtin:E,source:'yerleşik'};
+ var E='2026.12.23.02';window.__EMB=E;window.__appBoot={builtin:E,source:'yerleşik'};
  function c(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
  var u=null;try{u=JSON.parse(localStorage.getItem('ctp_upd')||'null')}catch(e){}
  if(!u||!u.html)return;
@@ -293,8 +293,8 @@ body.fsm #bot{display:none}
 html,body{overscroll-behavior:none;overflow:hidden}#list{overscroll-behavior:contain;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}#cats{overscroll-behavior-x:contain}#rfLs{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}dialog,.modal{overscroll-behavior:contain;overscroll-behavior-y:contain}
 .bz{padding:6px 12px;color:var(--ac);font-size:13px}
 #rfSc{height:calc(var(--u)*12)}
-#rfG{height:calc(var(--u)*34);grid-template-rows:repeat(4,1fr)}
-#rfG button{font-size:calc(var(--u)*2.8)}#rfG span{font-weight:800}
+#rfG{height:calc(var(--u)*40);grid-template-rows:repeat(4,1fr)}
+#rfG button{font-size:calc(var(--u)*3.2)}#rfG span{font-weight:800}#rfG b{font-size:calc(var(--u)*3)}
 #rfC{height:calc(var(--u)*9)}#rfV{height:calc(var(--u)*6.5)}
 #rfName{font-size:clamp(22px,min(calc(var(--u)*7.4),7vw),100px);font-weight:900}
 #rfFr{font-size:calc(var(--u)*5.2);font-weight:800;color:#dff0ff;text-shadow:0 0 14px #8cc8ff88;margin-top:calc(var(--u)*.4);letter-spacing:.04em}
@@ -611,7 +611,7 @@ dialog input[type=color]{width:64px;height:38px;padding:0;border:2px solid var(-
 <script>
 (function(){
 'use strict';
-var VER='2026.12.23.01',$=function(i){return document.getElementById(i)};
+var VER='2026.12.23.02',$=function(i){return document.getElementById(i)};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var TR_M3U='https://iptv-org.github.io/iptv/countries/tr.m3u';
 var TR_M3U_ALT='https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tr.m3u';
