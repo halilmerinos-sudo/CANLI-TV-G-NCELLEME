@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="author" content="HALİL KILIÇ">
-<meta name="app-version" content="2026.12.23.03">
-<meta name="surum-notlari" content="Birleşik sürüm (2026.12.23.03): Tema/ekran koruyucu ayarlarındaki taşma giderildi, kaydırma çubukları geri getirildi; ayarlara saat, liste, satır ve arama/düğme boyutu ayarları eklendi; listede dokunmatik aşağı-yukarı kaydırma koruması ve tam ekran hata yönetimi düzeltildi. CANLI TV PRO + yerleşik v2.4.0 tek programda. Radyo ekranındaki kanal listesi biraz büyütüldü ve yukarıya doğru genişletildi. Ana ekrana M3U (kendi listem) düğmesi eklendi; kanal sayan düğme, temizle düğmesi ve yükleme sonrası kanal sayısı bilgisi gösteriliyor.">
+<meta name="app-version" content="2026.12.23.05">
+<meta name="surum-notlari" content="Birleşik sürüm (2026.12.23.05): Tema/ekran koruyucu ayarlarındaki taşma giderildi, kaydırma çubukları geri getirildi; ayarlara saat, liste, satır ve arama/düğme boyutu ayarları eklendi; listede dokunmatik aşağı-yukarı kaydırma koruması ve tam ekran hata yönetimi düzeltildi. CANLI TV PRO + yerleşik v2.4.0 tek programda. Radyo ekranındaki kanal listesi biraz büyütüldü ve yukarıya doğru genişletildi. Ana ekrana M3U (kendi listem) düğmesi eklendi; kanal sayan düğme, temizle düğmesi ve yükleme sonrası kanal sayısı bilgisi gösteriliyor. M3U alanına Varsayılan M3U düğmesi eklendi; tıklanınca açılıştaki varsayılan kanallar yeniden yükleniyor. YouTube bağlantıları yükleme alanı eklendi; watch, youtu.be, shorts ve live adresleri kalıcı olarak eklenip program içinde oynatılıyor, 4K kalite seçeneği destekleniyor. YouTube bağlantısı program içinde oynatılıyor; YouTube kalitesi 4K/2K/1080p/720p/Oto seçilebilir; HLS oynatıcıda 4K akış desteği açıldı.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <script>
 (function(){try{
- var E='2026.12.23.03';window.__EMB=E;window.__appBoot={builtin:E,source:'yerleşik'};
+ var E='2026.12.23.05';window.__EMB=E;window.__appBoot={builtin:E,source:'yerleşik'};
  function c(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
  var u=null;try{u=JSON.parse(localStorage.getItem('ctp_upd')||'null')}catch(e){}
  if(!u||!u.html)return;
@@ -243,6 +243,10 @@ body:not(.fsm) #nm,body:not(.fsm) #pb,body:not(.fsm) #ctl,body:not(.fsm) #pg{dis
 #st::before{content:"";position:absolute;left:12px;top:50%;margin-top:-6px;width:12px;height:12px;border-radius:50%;background:#8a97b5}
 #st.CANLI,#st.HATA{background:#000b}#st.CANLI::before{background:#ff2d3f;box-shadow:0 0 10px #ff2d3f}#st.HATA::before{background:#ff9a3c}#st.BAĞLANIYOR::before{background:#ffd24a}
 .hdb{position:absolute;top:12px;right:14px;display:none;padding:6px 16px;border-radius:12px;background:#000b;border:1px solid #ffffff44;font-weight:800;font-size:clamp(13px,1.3vw,20px);color:#fff}
+#ytBox{position:absolute;inset:0;background:#000;display:none}#ytBox.show{display:block}#ytBox iframe{width:100%;height:100%;border:0;display:block}
+#ytWarn{display:none;position:absolute;left:0;right:0;bottom:0;z-index:7;background:#000e;border-top:1px solid #ffffff33;padding:10px 12px;color:#fff;font-size:12px;line-height:1.45;text-align:center}
+#ytWarn a{display:inline-block;margin-top:6px;padding:6px 12px;border-radius:8px;background:#e53935;color:#fff;text-decoration:none;font-weight:800}
+#ytQ{position:absolute;top:10px;right:10px;z-index:6;display:none;min-height:0;padding:6px 12px;border-radius:10px;background:#000c;border:1px solid #ffffff55;color:#fff;font-weight:800;font-size:13px}#stage.ytmode #ytQ{display:block}#stage.ytmode #st{display:none}#stage.ytmode .vb{display:none}#stage.ytmode .hdb{display:block!important;left:14px;right:auto;top:12px}
 .vb{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:clamp(8px,1.4vw,22px);padding:10px 18px;background:linear-gradient(transparent,#000d);border-top:1px solid #ffffff18;color:#fff}
 .vb button{background:none;border:0;padding:0;min-height:0;min-width:0;width:clamp(30px,4.4vh,48px);height:clamp(30px,4.4vh,48px);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 .vb button>[data-ic]{--is:100%}.vb button>svg{width:100%;height:100%}.vb input{accent-color:#2f95ff;width:clamp(90px,16vw,260px)}
@@ -448,7 +452,7 @@ dialog input[type=color]{width:64px;height:38px;padding:0;border:2px solid var(-
 <div class="banner" id="banner">⚠ İnternet bağlantısı yok</div>
 <main>
  <section id="pl">
-  <div id="stage"><video id="v" playsinline></video><div id="viz"><div class="eq" id="eq"></div><div class="rg"><i class="wv"></i><i class="wv"></i><i class="wv"></i><div class="ic">♪</div></div><div id="vt"></div><div id="vs"></div></div><div id="st">HAZIR</div>
+  <div id="stage"><video id="v" playsinline></video><div id="ytBox"><iframe id="ytFrame" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin"></iframe><div id="ytWarn">YouTube, dosya doğrudan açıldığında tarayıcı güvenliği nedeniyle gömülü oynatılamıyor. Dosyayı bir web adresinden (https) açarsanız program içinde oynar.<br><a id="ytOpen" target="_blank" rel="noopener">YouTube'da aç</a></div></div><button id="ytQ" type="button" title="YouTube kalite">4K</button><div id="viz"><div class="eq" id="eq"></div><div class="rg"><i class="wv"></i><i class="wv"></i><i class="wv"></i><div class="ic">♪</div></div><div id="vt"></div><div id="vs"></div></div><div id="st">HAZIR</div>
    <div class="hdb" id="hd"></div>
    <div class="vb"><button id="vbP" aria-label="Oynat veya duraklat"><i data-ic="play"></i></button><span class="vl" style="margin:8px 0"></span><button id="vbM" aria-label="Sessiz"><i data-ic="vol"></i></button><input id="vbV" type="range" min="0" max="1" step=".05" value=".7" aria-label="Ses"><span class="sp"></span><button id="vbC" aria-label="Altyazı"><i data-ic="cc"></i></button><button id="vbS" aria-label="Küçük pencere"><i data-ic="screen"></i></button><button id="vbF" aria-label="Tam ekran"><i data-ic="full"></i></button></div>
    <div id="sp"><div class="spin"></div><div id="spt">Bağlanıyor…</div><button id="bRt" style="display:none">Tekrar dene</button></div></div>
@@ -554,9 +558,13 @@ dialog input[type=color]{width:64px;height:38px;padding:0;border:2px solid var(-
  <div class="note" id="m3Stat" style="color:var(--ac);font-weight:700"></div>
  <label>M3U adresi (GitHub bağlantısı olabilir) <input type="text" id="mUrl2" placeholder="https://raw.githubusercontent.com/…/liste.m3u"></label>
  <label>veya M3U metnini buraya yapıştırın <textarea id="mTx2" placeholder="#EXTM3U ..."></textarea></label>
- <div class="row"><button id="m3Kb">⌨ Klavye</button><button id="m3Count">🔢 Sayan</button></div>
+ <div class="row"><button id="m3Kb">⌨ Klavye</button><button id="m3Def">📡 Varsayılan M3U</button><button id="m3Count">🔢 Sayan</button></div>
  <div class="note" id="m3Msg" style="color:var(--mt)"></div>
  <div class="row"><button id="m3Add" class="on">Kaydet ve yükle</button><button id="m3Del">🧹 Temizle</button><button id="m3Fav">Bu listeden eklenen favorileri sil</button><button id="m3Close">Kapat</button></div>
+ <h3 style="margin-top:16px">▶ YouTube bağlantıları (4K)</h3>
+ <label>YouTube adresleri (her satıra bir adres; watch, youtu.be, shorts, live) <textarea id="ytUrls" placeholder="https://www.youtube.com/watch?v=..."></textarea></label>
+ <div class="row"><button id="ytAdd" class="on">▶ Bağlantıları yükle ve oynat</button><button id="ytKb">⌨ Klavye</button><button id="ytClr">🧹 Eklediğim YouTube bağlantılarını temizle</button></div>
+ <div class="note" id="ytMsg" style="color:var(--mt)"></div>
 </dialog>
 
 <div class="modal" id="svSet"><div class="box wide">
@@ -616,14 +624,14 @@ dialog input[type=color]{width:64px;height:38px;padding:0;border:2px solid var(-
 <script>
 (function(){
 'use strict';
-var VER='2026.12.23.03',$=function(i){return document.getElementById(i)};
+var VER='2026.12.23.05',$=function(i){return document.getElementById(i)};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var TR_M3U='https://iptv-org.github.io/iptv/countries/tr.m3u';
 var TR_M3U_ALT='https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tr.m3u';
 var RADIO_API='https://de1.api.radio-browser.info/json/stations/search?countrycode=TR&hidebroken=true&order=clickcount&reverse=true&limit=400';
 var RB=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info','https://nl1.api.radio-browser.info','https://at1.api.radio-browser.info'];
 var HLS_URLS=['https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js','https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js'];
-var CATS=['Tümü','Haber','Spor','Sinema','Çocuk','Dizi','Müzik','Belgesel','Listem','Dosyalarım'];
+var CATS=['Tümü','Haber','Spor','Sinema','Çocuk','Dizi','Müzik','Belgesel','YouTube','Listem','Dosyalarım'];
 
 /* ---------- depolama ---------- */
 var IP={search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',gear:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',bell:'<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4z" fill="currentColor"/><path d="M10 21a2 2 0 004 0"/>',full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',wifi:'<path d="M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0"/><circle cx="12" cy="20" r="1.3" fill="currentColor"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" fill="currentColor"/>',tv:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/>',radio:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l11-5"/><circle cx="8.5" cy="14" r="2.2"/><path d="M14 12.5h4M14 16h4"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z" fill="currentColor"/>',hist:'<path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',prev:'<path d="M6 5v14"/><path d="M20 5L9 12l11 7z" fill="currentColor"/>',next:'<path d="M18 5v14"/><path d="M4 5l11 7L4 19z" fill="currentColor"/>',pause:'<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 10a2.5 2.5 0 100 4M17 10a2.5 2.5 0 100 4"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4zM12 3v5M20 9.5l-4.5 1M17.5 19l-3.3-4.5M6.5 19l3.3-4.5M4 9.5l4.5 1"/>',note:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 6.3"/><path d="M20 4v7h-7"/>',palette:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".8" fill="currentColor"/><circle cx="12" cy="7.5" r=".8" fill="currentColor"/><circle cx="15.5" cy="10" r=".8" fill="currentColor"/><circle cx="10" cy="15" r=".8" fill="currentColor"/>',pic:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/>'};
@@ -636,6 +644,8 @@ var S=Object.assign({theme:'dark',color:'',logos:true,big:false,nomo:false,szClk
 if(!S.updUrl)S.updUrl='https://halilmerinos-sudo.github.io/CANLI-TV-G-NCELLEME/';
 var LITE=!!((navigator.deviceMemory&&navigator.deviceMemory<=2)||/Dalvik/i.test(navigator.userAgent));
 var favs=ld('favs',[]),bad=ld('bad',{}),last=ld('last',null),custom=ld('custom',[]),cache=ld('cache',[]);
+var YT_DEFAULT=[{id:'yt:CrB2M8gKWo0',k:'tv',n:'Kemal Sunal Filmleri - Canlı Yayın',u:'https://www.youtube.com/watch?v=CrB2M8gKWo0',l:'https://i.ytimg.com/vi/CrB2M8gKWo0/hqdefault.jpg',c:'YouTube',s:'yt',u2:'',h:false}];
+var ytLinks=ld('ytlinks',[]);if(!Array.isArray(ytLinks))ytLinks=[];function ytRebuild(){YT_ITEMS=YT_DEFAULT.concat(ytLinks)}var YT_ITEMS=YT_DEFAULT.concat(ytLinks);
 var chans=[],view=[],cat='Tümü',cur=null,hls=null,tries=0,alt=0,loadTimer=0,userStop=false;
 
 /* ---------- hata kaydı ---------- */
@@ -693,16 +703,16 @@ function fetchT(u,ms){var ac=new AbortController(),t=setTimeout(function(){ac.ab
  return fetch(u,{signal:ac.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r})}
 function rbGet(path){var i=0;function nx(){if(i>=RB.length)return Promise.reject(new Error('radyo sunucusu yok'));var b=RB[i++];return fetchT(b+path,12000).then(function(r){return r.json()}).catch(function(){return nx()})}return nx()}
 var loading=false;
-function loadAll(force){if(loading)return;loading=true;$('bUp').disabled=true;toast('Liste yükleniyor…');
+function loadAll(force,defMsg){if(loading)return;loading=true;$('bUp').disabled=true;var mb=$('m3Def');if(mb)mb.disabled=true;toast(defMsg?'Varsayılan M3U yükleniyor…':'Liste yükleniyor…');
  var p1=fetchT(TR_M3U).then(function(r){return r.text()}).then(function(t){return mergeAlt(parseM3U(t,'tv'))}).catch(function(e){log('ağ','TV listesi 1: '+e.message);return fetchT(TR_M3U_ALT).then(function(r){return r.text()}).then(function(t){return mergeAlt(parseM3U(t,'tv'))}).catch(function(e2){log('ağ','TV listesi 2: '+e2.message);return null})});
  var p2=rbGet('/json/stations/search?countrycode=TR&hidebroken=true&order=clickcount&reverse=true&limit=400').then(function(a){var seen={},out=[];a.forEach(function(x){var r=radioMap(x);if(!r.u||!r.n)return;var k=norm(r.n);if(seen[k])return;seen[k]=1;out.push(r)});out.sort(function(x,y){return (/^https:/i.test(y.u)?1:0)-(/^https:/i.test(x.u)?1:0)});return out}).catch(function(e){log('ağ','Radyo listesi: '+e.message);return null});
  Promise.all([p1,p2]).then(function(r){var tv=r[0],ra=r[1];
   if(tv||ra){cache=(tv||cache.filter(function(c){return c.k==='tv'})).concat(ra||cache.filter(function(c){return c.k==='radio'}));
    try{sv('cache',cache.map(function(c){return{id:c.id,n:c.n,u:c.u,l:c.l,c:c.c,k:c.k,s:c.s,u2:c.u2,h:c.h}}))}catch(e){}
-   toast('Liste güncellendi: '+cache.length+' yayın')}
-  else toast(cache.length?'İnternete ulaşılamadı, kayıtlı liste kullanılıyor.':'Liste alınamadı. Bağlantınızı kontrol edin.');
-  build()}).then(function(){loading=false;$('bUp').disabled=false},function(){loading=false;$('bUp').disabled=false})}
-function build(){chans=cache.concat(custom);render()}
+   toast(defMsg?('Varsayılan kanallar yüklendi: '+cache.length+' kanal'):('Liste güncellendi: '+cache.length+' yayın'))}
+  else toast(cache.length?(defMsg?('Varsayılan kanallar: kayıtlı liste kullanılıyor ('+cache.length+' kanal)'):'İnternete ulaşılamadı, kayıtlı liste kullanılıyor.'):'Liste alınamadı. Bağlantınızı kontrol edin.');
+  build()}).then(function(){loading=false;$('bUp').disabled=false;if(mb)mb.disabled=false},function(){loading=false;$('bUp').disabled=false;if(mb)mb.disabled=false})}
+function build(){chans=YT_ITEMS.concat(cache,custom);render()}
 
 /* ---------- liste çizimi ---------- */
 var rp=true,rband=0,rpre=ld('rpre',[]),fview=null,vmine=[],mine=[],mode='tv',fcat='tv',mres=[],rres=[],aview=null,mq='',mseq=0,mbusy=false,mfavs=ld('mfavs',[]).filter(function(m){return !/önizleme/.test(m.sub||'')&&!(m.k==='artist'&&/^\d+$/.test(String(m.aid)))});
@@ -907,13 +917,13 @@ $('qx').onclick=function(){$('q').value='';$('q').dispatchEvent(new Event('input
 $('bSr').onclick=function(){$('q').focus()};
 $('sUpd').onclick=function(){$('bUp').click()};$('sTg').onclick=function(){$('bTh').click()};
 function mpSt(s){var m={'CANLI':'Şu an oynatılıyor…','BAĞLANIYOR':'Bağlanıyor…','HATA':'Yayın açılamadı','HAZIR':'Durduruldu'};$('mpS').textContent=m[s]||s}
-function hdUp(c){var q=+((String(c.n).match(/(\d{3,4})p/)||[])[1]||0),h=$('hd');h.textContent=q>=2160?'4K':'HD';h.style.display=(c.k==='tv'&&q>=720)?'block':'none'}
+function hdUp(c){var s=String(c.n||''),q=+((s.match(/(\d{3,4})p/)||[])[1]||0),k4=/4k|2160/i.test(s),h=$('hd');h.textContent=(k4||q>=2160)?'4K':'HD';h.style.display=(c.k==='tv'&&(k4||q>=720))?'block':'none'}
 function ppUi(on){$('vbP').innerHTML=ic(on?'pause':'play');$('mpPl').innerHTML=ic(on?'pause':'play');$('mp').classList.toggle('playing',on)}
 $('v').addEventListener('play',function(){ppUi(true)});$('v').addEventListener('pause',function(){ppUi(false)});
 $('vbP').onclick=$('mpPl').onclick=function(){$('bPl').click()};
 $('mpPv').onclick=function(){step(-1)};$('mpNx').onclick=function(){step(1)};$('mpN').onclick=function(){openFS('song')};
-$('vbV').oninput=$('mpV').oninput=function(){V.volume=+this.value;V.muted=false;mu()};
-$('vbM').onclick=$('mpMu').onclick=function(){V.muted=!V.muted;mu()};
+$('vbV').oninput=$('mpV').oninput=function(){if(ytOn){ytVol=+this.value;ytMuted=false;ytCmd('unMute');ytCmd('setVolume',[Math.round(ytVol*100)]);mu();return}V.volume=+this.value;V.muted=false;mu()};
+$('vbM').onclick=$('mpMu').onclick=function(){if(ytOn){ytMuted=!ytMuted;ytCmd(ytMuted?'mute':'unMute');mu();return}V.muted=!V.muted;mu()};
 $('vbF').onclick=function(){fs()};
 $('vbS').onclick=function(){if(document.pictureInPictureEnabled&&V.requestPictureInPicture){if(document.pictureInPictureElement)document.exitPictureInPicture();else V.requestPictureInPicture().catch(function(){toast('Küçük pencere açılamadı.')})}else toast('Bu cihaz küçük pencere modunu desteklemiyor.')};
 $('vbC').onclick=function(){var t=V.textTracks;if(t&&t.length){var on=t[0].mode==='showing';for(var i=0;i<t.length;i++)t[i].mode=on?'hidden':'showing';toast(on?'Altyazı kapalı':'Altyazı açık')}else toast('Bu yayında altyazı yok.')};
@@ -991,23 +1001,44 @@ var THEMES=[['dark','Gece mavisi','#060d1f','#3aa0ff'],['light','Açık','#eef1f
 
 /* ---------- oynatıcı ---------- */
 var V=$('v');
+
+var ytOn=false,ytPaused=false,ytMuted=false,ytVol=.7,ytQi=0,YTQ=[['hd2160','4K'],['hd1440','2K'],['hd1080','1080p'],['hd720','720p'],['default','Oto']];
+function ytId(u){u=String(u||'');var m=u.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/i)||u.match(/[?&]v=([A-Za-z0-9_-]{6,})/i)||u.match(/\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{6,})/i);return m?m[1]:''}
+function isYTUrl(u){return /(?:youtube\.com|youtu\.be)/i.test(String(u||''))&&!!ytId(u)}
+function ytItemFromUrl(u){var id=ytId(u);if(!id)return null;return{id:'yt:'+id,k:'tv',n:'YouTube · '+id,u:'https://www.youtube.com/watch?v='+id,l:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',c:'YouTube',s:'yt',u2:'',h:false}}
+function ytTitleFetch(it){var id=String(it.id||'').replace(/^yt:/,'');fetch('https://www.youtube.com/oembed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)+'&format=json').then(function(r){return r.json()}).then(function(j){if(j&&j.title){it.n=j.title;if(j.thumbnail_url)it.l=j.thumbnail_url;sv('ytlinks',ytLinks);ytRebuild();render();if(cur&&cur.id===it.id){$('nm').textContent=it.n;document.title=it.n+' · CANLI TV PRO';$('mpT').textContent=it.n}}}).catch(function(){})}
+function addYTFromText(txt){var raw=String(txt||''),urls=raw.match(/https?:\/\/[^\s"'<>]+/gi)||[];if(!urls.length){var ids=raw.match(/[A-Za-z0-9_-]{11}/g)||[];ids.forEach(function(id){urls.push('https://www.youtube.com/watch?v='+id)})}if(!urls.length)return null;var found=[],added=0,dup=0,bad=0;urls.forEach(function(u){var it=ytItemFromUrl(u);if(!it){bad++;return}var ex=null;for(var i=0;i<YT_ITEMS.length;i++)if(YT_ITEMS[i].id===it.id){ex=YT_ITEMS[i];break}if(ex){dup++;found.push(ex);return}ytLinks.push(it);found.push(it);added++;ytTitleFetch(it)});if(!found.length){if($('ytMsg'))$('ytMsg').textContent='YouTube adresi bulunamadı. watch, youtu.be, shorts veya live adresi yapıştırın.';return null}if(added){sv('ytlinks',ytLinks);ytRebuild();build();render()}if($('ytMsg'))$('ytMsg').textContent='✅ '+added+' yeni YouTube bağlantısı eklendi.'+(dup?' '+dup+' zaten listede.':'')+(bad?' '+bad+' geçersiz adres.':'');m3BadgeUpd();return found[0]}
+function ytCmd(func,args){var f=$('ytFrame');if(f&&f.contentWindow){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:args||[]}),'*')}catch(e){}}}
+function stopYT(){ytOn=false;ytPaused=false;var b=$('ytBox');if(b)b.classList.remove('show');var st=$('stage');if(st)st.classList.remove('ytmode');var w=$('ytWarn');if(w)w.style.display='none';var f=$('ytFrame');if(f){f.onload=null;try{f.src='about:blank'}catch(e){}}}
+function playYT(c,url){killHls();stopYT();var id=ytId(url);if(!id){setSt('HATA','YouTube adresi tanınamadı.');return}
+ ytOn=true;ytPaused=false;ytMuted=false;ytVol=V.volume||.7;curUrl=url;V.style.visibility='hidden';$('ytBox').classList.add('show');$('stage').classList.add('ytmode');$('ytQ').textContent=YTQ[ytQi][1];
+ var q=YTQ[ytQi][0],f=$('ytFrame');
+ f.onload=function(){setTimeout(function(){if(!ytOn)return;ytCmd('playVideo');ytCmd('setPlaybackQualityRange',[q,'highres']);ytCmd('setPlaybackQuality',[q]);ytCmd('setVolume',[Math.round(ytVol*100)])},450)};
+ var org=(location.origin&&location.origin!=='null')?('&origin='+encodeURIComponent(location.origin)):'';
+ f.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&rel=0&modestbranding=1&fs=1&vq='+encodeURIComponent(q)+org;
+ var w=$('ytWarn');if(w){if(location.protocol==='file:'){w.style.display='block';var o=$('ytOpen');if(o)o.href='https://www.youtube.com/watch?v='+id}else w.style.display='none'}
+ setSt('CANLI');ppUi(true);$('bPl').textContent='⏸';var h=$('hd');h.textContent='4K';h.style.display='block';media();render();toast('YouTube açılıyor…');
+ setTimeout(function(){if(ytOn){ytCmd('playVideo');ytCmd('setPlaybackQualityRange',[q,'highres']);ytCmd('setPlaybackQuality',[q])}},2200)}
+$('ytQ').onclick=function(){if(!ytOn)return;ytQi=(ytQi+1)%YTQ.length;var q=YTQ[ytQi];this.textContent=q[1];ytCmd('setPlaybackQualityRange',[q[0],'highres']);ytCmd('setPlaybackQuality',[q[0]]);toast('YouTube kalite: '+q[1])};
+
 function setSt(s,msg){var e=$('st');e.textContent=s;e.className=s;var sp=$('sp');sp.classList.toggle('err',s==='HATA');if(s==='HATA')$('bPl').textContent='▶';if($('side').classList.contains('rpm'))renderRP();renderRF();mpSt(s);
  if(s==='BAĞLANIYOR'){sp.classList.add('show');$('spt').textContent=msg||'Bağlanıyor…';$('bRt').style.display='none'}
  else if(s==='HATA'){sp.classList.add('show');$('spt').textContent=msg||'Yayın açılamadı.';$('bRt').style.display=''}
  else sp.classList.remove('show')}
 function killHls(){clearTimeout(loadTimer);if(hls){try{hls.destroy()}catch(e){}hls=null}
- try{V.pause()}catch(e){}V.removeAttribute('src');try{V.load()}catch(e){}}
+ try{V.pause()}catch(e){}V.removeAttribute('src');try{V.load()}catch(e){}stopYT()}
 function ensureHls(cb){if(window.Hls)return cb();var i=0;(function nx(){if(i>=HLS_URLS.length){log('ağ','hls.js yüklenemedi');return cb()}
  var s=document.createElement('script');s.src=HLS_URLS[i++];s.onload=cb;s.onerror=function(){s.remove();nx()};document.head.appendChild(s)})()}
 function play(c,u){if(!c)return;cur=c;userStop=false;if(!u)histAdd(c);tries=u?tries:0;if(!u){alt=0;nat=0}sv('last',c.id);
  var T=c.k==='song'?c.n+' — '+c.sub.split(' · ')[0]:nice(c.n).t;$('nm').textContent=T;document.title=T+' · CANLI TV PRO';setSt('BAĞLANIYOR');viz(c,T);$('mpT').textContent=T;hdUp(c);
  var url=u||c.u;if(location.protocol==='https:'&&/^http:\/\//i.test(url))url=url.replace(/^http:/i,'https:');curUrl=url;
+ if(isYTUrl(url)){playYT(c,url);return}
  if(!u&&/\.(pls|m3u|asx)(\?|#|$)/i.test(url)){killHls();resolveList(url).then(function(r){if(cur&&cur.id===c.id&&!userStop)play(c,r)});return}
  killHls();media();render();
  V.poster='';V.style.visibility=c.k==='tv'?'visible':'hidden';
  var isH=!!c.h||/\.m3u8?(\?|$)/i.test(url)||/hls|m3u8/i.test(url);
  var go=function(){
-  if(isH&&window.Hls&&Hls.isSupported()){hls=new Hls({maxBufferLength:20,maxMaxBufferLength:40,backBufferLength:10,enableWorker:true,lowLatencyMode:false,manifestLoadingMaxRetry:2,levelLoadingMaxRetry:2});
+  if(isH&&window.Hls&&Hls.isSupported()){hls=new Hls({maxBufferLength:20,maxMaxBufferLength:40,backBufferLength:10,enableWorker:true,lowLatencyMode:false,capLevelToPlayerSize:false,startLevel:-1,manifestLoadingMaxRetry:2,levelLoadingMaxRetry:2});
    hls.on(Hls.Events.MANIFEST_PARSED,function(){V.play().catch(playBlocked)});
    hls.on(Hls.Events.ERROR,function(_,d){if(!d.fatal)return;log('yayın',c.n+' '+d.type+'/'+d.details+' '+hostOf(curUrl));
     if(d.type===Hls.ErrorTypes.NETWORK_ERROR&&tries<1){tries++;try{hls.startLoad()}catch(e){}}
@@ -1036,12 +1067,13 @@ function step(d){if(!view.length)return;var i=-1;for(var k=0;k<view.length;k++)i
  if(i<0&&d<0)i=0;var n=view.length,t=0,ok=/^(tv|radio|song)$/;do{i=(i+d+n)%n;t++}while(t<n&&!ok.test(view[i].k));if(!ok.test(view[i].k))return;play(view[i]);var el=$('list').querySelector('[data-i="'+i+'"]');if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'})}
 $('bPv').onclick=function(){step(-1)};$('bNx').onclick=function(){step(1)};
 $('bPl').onclick=function(){if(!cur){toast('Önce bir kanal seçin.');return}
+ if(ytOn){if(ytPaused){ytCmd('playVideo');ytPaused=false;ppUi(true);$('bPl').textContent='⏸'}else{ytCmd('pauseVideo');ytPaused=true;ppUi(false);$('bPl').textContent='▶'}return}
  if(userStop||V.error){play(cur)}else if(V.paused)V.play().catch(playBlocked);else V.pause()};
 $('bSt').onclick=function(){userStop=true;killHls();setSt('HAZIR');$('bPl').textContent='▶'};
 $('bRt').onclick=function(){if(cur){delete bad[cur.id];play(cur)}};
-$('vol').oninput=function(){V.volume=+this.value;V.muted=false;mu()};
-$('bMu').onclick=function(){V.muted=!V.muted;mu()};
-function mu(){var m=V.muted||V.volume===0,p=m?0:Math.round(V.volume*100);$('bMu').textContent=m?'🔇':'🔊';$('vbV').value=$('mpV').value=$('vol').value=m?0:V.volume;$('mpPc').textContent=p+'%';$('vbM').innerHTML=$('mpMu').innerHTML=ic(m?'mute':'vol');sv('vol',V.volume)}
+$('vol').oninput=function(){if(ytOn){ytVol=+this.value;ytMuted=false;ytCmd('unMute');ytCmd('setVolume',[Math.round(ytVol*100)]);mu();return}V.volume=+this.value;V.muted=false;mu()};
+$('bMu').onclick=function(){if(ytOn){ytMuted=!ytMuted;ytCmd(ytMuted?'mute':'unMute');mu();return}V.muted=!V.muted;mu()};
+function mu(){var vol=ytOn?ytVol:V.volume,m=ytOn?ytMuted:(V.muted||V.volume===0),p=m?0:Math.round(vol*100);$('bMu').textContent=m?'🔇':'🔊';$('vbV').value=$('mpV').value=$('vol').value=m?0:vol;$('mpPc').textContent=p+'%';$('vbM').innerHTML=$('mpMu').innerHTML=ic(m?'mute':'vol');if(!ytOn)sv('vol',V.volume)}
 $('bFv').onclick=function(){if(!cur){toast('Önce bir kanal seçin.');return}toggleFav(cur)};
 function fs(){var d=document,e=$('stage');if(d.fullscreenElement||d.webkitFullscreenElement){try{var x=(d.exitFullscreen||d.webkitExitFullscreen).call(d);if(x&&x.catch)x.catch(function(){})}catch(er){}return}
  try{var f=e.requestFullscreen||e.webkitRequestFullscreen;if(f){var pr=f.call(e);if(pr&&pr.catch)pr.catch(function(err){log('tam ekran',err&&err.message||err);toast('Tam ekran bu cihazda engellendi.')})}else if(V.webkitEnterFullscreen)V.webkitEnterFullscreen();else toast('Bu cihaz tam ekranı desteklemiyor.')}catch(err){log('tam ekran',err&&err.message||err);toast('Tam ekran bu cihazda engellendi.')}}
@@ -1052,7 +1084,7 @@ function media(){if(!('mediaSession' in navigator)||!cur)return;try{
  navigator.mediaSession.metadata=new MediaMetadata({title:cur.n,artist:'CANLI TV PRO',artwork:cur.l?[{src:cur.l,sizes:'96x96'}]:[]});
  var h=navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
  h('previoustrack',function(){step(-1)});h('nexttrack',function(){step(1)});
- h('play',function(){$('bPl').click()});h('pause',function(){V.pause()});h('stop',function(){$('bSt').click()})}catch(e){}}
+ h('play',function(){$('bPl').click()});h('pause',function(){if(ytOn){ytPaused=true;ytCmd('pauseVideo');ppUi(false)}else V.pause()});h('stop',function(){$('bSt').click()})}catch(e){}}
 document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.key!=='Escape')return;
  var k=e.key;if(k==='MediaTrackNext'||k==='ChannelUp'||k==='PageUp'){step(1)}
  else if(k==='MediaTrackPrevious'||k==='ChannelDown'||k==='PageDown'){step(-1)}
@@ -1289,7 +1321,7 @@ $('sPrev').onclick=function(){readSet();if($('dSet').open)$('dSet').close();svSh
 $('sRst').onclick=function(){if(!ask('Tüm ayarlar varsayılana dönecek.','r'))return;try{localStorage.removeItem('ctp_set');localStorage.removeItem('ctp_saver')}catch(e){}location.reload()};
 
 /* ---- kendi M3U listem ---- */
-function m3BadgeUpd(){var b=$('m3Badge'),n=custom.length;if(b){b.textContent=n>99?'99+':String(n);b.style.display=n?'inline-flex':'none'}var bt=$('bM3u');if(bt)bt.title='Kendi listem (M3U)'+(n?' · '+n+' kanal':'');if($('m3Stat'))$('m3Stat').textContent='Kişisel listem: '+n+' kanal'}
+function m3BadgeUpd(){var b=$('m3Badge'),n=custom.length;if(b){b.textContent=n>99?'99+':String(n);b.style.display=n?'inline-flex':'none'}var bt=$('bM3u');if(bt)bt.title='Kendi listem (M3U)'+(n?' · '+n+' kanal':'')+(ytLinks.length?' · '+ytLinks.length+' YouTube':'');if($('m3Stat'))$('m3Stat').textContent='Kişisel listem: '+n+' kanal'+(ytLinks.length?' · YouTube: '+ytLinks.length+' video':'')}
 function customDone(a){custom=a;sv('custom',custom);mode='tv';cat='Listem';$('q').value='';$('q').placeholder=HINT.tv;rp=false;aview=null;fview=null;mres=[];rres=[];mq='';mbusy=false;build();render();$('list').scrollTop=0;toast(a.length+' kanal yüklendi.');m3BadgeUpd()}
 function addM3U(u,t,btn,msgEl){
  u=(u||'').trim();t=(t||'').trim();
@@ -1303,11 +1335,15 @@ function cleanCustomFavs(){var n=favs.length;favs=favs.filter(function(id){retur
 function m3SayResult(n,label){if($('m3Msg'))$('m3Msg').textContent='🔢 '+label+'.';if($('m3Stat'))$('m3Stat').textContent='Kişisel listem: '+custom.length+' kanal · Sayılan: '+n+' kanal';toast(label)}
 function m3CountNow(){var t=$('mTx2')?$('mTx2').value.trim():'',u=$('mUrl2')?$('mUrl2').value.trim():'';if(!t&&!u){m3SayResult(custom.length,'Kişisel listemde '+custom.length+' kanal var');return}if(t){try{var a=mergeAlt(parseM3U(t,'custom'));m3SayResult(a.length,'Metindeki kanal sayısı: '+a.length)}catch(e){if($('m3Msg'))$('m3Msg').textContent='Liste okunamadı: '+e.message}return}var url=toRaw(u);if(!safeUrl(url)){toast('Adres http:// veya https:// ile başlamalı.');return}if($('m3Count'))$('m3Count').disabled=true;if($('m3Msg'))$('m3Msg').textContent='Kanal sayısı hesaplanıyor…';fetchT(url,20000).then(function(r){return r.text()}).then(function(txt){var a=mergeAlt(parseM3U(txt,'custom'));m3SayResult(a.length,'Adresteki kanal sayısı: '+a.length)}).catch(function(e){if($('m3Msg'))$('m3Msg').textContent='Sayılamadı: '+e.message}).then(function(){if($('m3Count'))$('m3Count').disabled=false})}
 function m3ClearAll(){var had=custom.length;if($('mUrl2'))$('mUrl2').value='';if($('mTx2'))$('mTx2').value='';if(had){custom=[];sv('custom',custom);favs=favs.filter(function(id){return id.indexOf('custom:')!==0});sv('favs',favs);if(cat==='Listem')cat='Tümü';build()}if($('m3Msg'))$('m3Msg').textContent=had?('🧹 Temizlendi. '+had+' kanal kaldırıldı.'):'🧹 Alanlar temizlendi.';m3BadgeUpd();toast(had?'Kişisel liste temizlendi.':'Alanlar temizlendi.')}
-function openM3uDlg(){if($('m3Msg'))$('m3Msg').textContent=custom.length?'✅ Kayıtlı liste: '+custom.length+' kanal.':'Kayıtlı liste yok.';if($('m3Stat'))$('m3Stat').textContent='Kişisel listem: '+custom.length+' kanal';if($('mUrl2'))$('mUrl2').value='';if($('mTx2'))$('mTx2').value='';$('dM3u').showModal()}
+function loadDefaultM3u(){if(loading){toast('Liste zaten yükleniyor…');return}if($('dM3u').open)$('dM3u').close();if($('m3Msg'))$('m3Msg').textContent='📡 Varsayılan M3U yükleniyor…';mode='tv';cat='Tümü';aview=null;fview=null;rp=false;$('q').value='';$('q').placeholder=HINT.tv;build();render();$('list').scrollTop=0;loadAll(true,true)}
+function openM3uDlg(){if($('m3Msg'))$('m3Msg').textContent=custom.length?'✅ Kayıtlı liste: '+custom.length+' kanal.':'Kayıtlı liste yok.';if($('m3Stat'))$('m3Stat').textContent='Kişisel listem: '+custom.length+' kanal'+(ytLinks.length?' · YouTube: '+ytLinks.length+' video':'');if($('mUrl2'))$('mUrl2').value='';if($('mTx2'))$('mTx2').value='';if($('ytUrls'))$('ytUrls').value='';if($('ytMsg'))$('ytMsg').textContent=ytLinks.length?('Kayıtlı YouTube bağlantısı: '+ytLinks.length+' video.'):'Henüz eklenmiş YouTube bağlantısı yok.';$('dM3u').showModal()}
 $('mAdd').onclick=function(){addM3U($('mUrl').value,$('mTx').value,$('mAdd'),null)};
 $('mDel').onclick=removeCustom;$('mFav').onclick=cleanCustomFavs;
 $('m3Add').onclick=function(){addM3U($('mUrl2').value,$('mTx2').value,$('m3Add'),$('m3Msg'))};
-$('m3Del').onclick=m3ClearAll;$('m3Fav').onclick=cleanCustomFavs;$('m3Count').onclick=m3CountNow;$('bM3u').onclick=openM3uDlg;
+$('m3Del').onclick=m3ClearAll;$('m3Fav').onclick=cleanCustomFavs;$('m3Count').onclick=m3CountNow;$('m3Def').onclick=loadDefaultM3u;$('bM3u').onclick=openM3uDlg;
+$('ytAdd').onclick=function(){var first=addYTFromText($('ytUrls').value);if(!first)return;if($('dM3u').open)$('dM3u').close();mode='tv';cat='YouTube';aview=null;fview=null;$('q').value='';$('q').placeholder=HINT.tv;build();render();$('list').scrollTop=0;play(first);toast('YouTube açılıyor…')};
+$('ytKb').onclick=function(){kbT=$('ytUrls');kbOpen(kbT)};
+$('ytClr').onclick=function(){if(!ytLinks.length){if($('ytMsg'))$('ytMsg').textContent='Temizlenecek eklenmiş YouTube bağlantısı yok.';return}ytLinks=[];sv('ytlinks',ytLinks);ytRebuild();build();render();if($('ytMsg'))$('ytMsg').textContent='Eklenen YouTube bağlantıları temizlendi.';m3BadgeUpd();toast('Eklediğim YouTube bağlantıları temizlendi.')};
 $('m3Close').onclick=function(){$('dM3u').close()};
 $('m3Kb').onclick=function(){kbT=$('mUrl2');kbOpen(kbT)};
 $('dM3u').addEventListener('click',function(e){if(e.target===this)this.close()});
@@ -1375,7 +1411,7 @@ var lc=last&&byId(last);if(lc){cur=lc;$('nm').textContent=lc.n+' (son izlenen �
 $('bPl').addEventListener('click',function(){},{once:false});
 V.addEventListener('emptied',function(){});
 /* son kanal ▶ ile başlatılabilsin */
-var _pl=$('bPl').onclick;$('bPl').onclick=function(){if(cur&&!V.src&&!hls&&!userStop){play(cur);return}_pl()};
+var _pl=$('bPl').onclick;$('bPl').onclick=function(){if(cur&&!ytOn&&!V.src&&!hls&&!userStop){play(cur);return}_pl()};
 /* donma kurtarma: 25 sn ilerlemeyen yayını yeniden dene */
 var lt=0,lc2=0;setInterval(function(){if(!cur||V.paused||userStop)return;if(V.currentTime===lt){if(++lc2>=5){lc2=0;log('yayın','takılma, yeniden bağlanıyor');play(cur)}}else{lt=V.currentTime;lc2=0}},5000);
 try{localStorage.removeItem('ctp_fail_'+VER)}catch(e){}
