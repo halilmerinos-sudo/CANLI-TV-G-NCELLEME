@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="author" content="HALİL KILIÇ">
-<meta name="app-version" content="2026.12.23.02">
-<meta name="surum-notlari" content="Birleşik sürüm (2026.12.23.02): Tema/ekran koruyucu ayarlarındaki taşma giderildi, kaydırma çubukları geri getirildi; ayarlara saat, liste, satır ve arama/düğme boyutu ayarları eklendi; listede dokunmatik aşağı-yukarı kaydırma koruması ve tam ekran hata yönetimi düzeltildi. CANLI TV PRO + yerleşik v2.4.0 tek programda. Radyo ekranındaki kanal listesi biraz büyütüldü ve yukarıya doğru genişletildi.">
+<meta name="app-version" content="2026.12.23.03">
+<meta name="surum-notlari" content="Birleşik sürüm (2026.12.23.03): Tema/ekran koruyucu ayarlarındaki taşma giderildi, kaydırma çubukları geri getirildi; ayarlara saat, liste, satır ve arama/düğme boyutu ayarları eklendi; listede dokunmatik aşağı-yukarı kaydırma koruması ve tam ekran hata yönetimi düzeltildi. CANLI TV PRO + yerleşik v2.4.0 tek programda. Radyo ekranındaki kanal listesi biraz büyütüldü ve yukarıya doğru genişletildi. Ana ekrana M3U (kendi listem) düğmesi eklendi; kanal sayan düğme, temizle düğmesi ve yükleme sonrası kanal sayısı bilgisi gösteriliyor.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <script>
 (function(){try{
- var E='2026.12.23.02';window.__EMB=E;window.__appBoot={builtin:E,source:'yerleşik'};
+ var E='2026.12.23.03';window.__EMB=E;window.__appBoot={builtin:E,source:'yerleşik'};
  function c(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
  var u=null;try{u=JSON.parse(localStorage.getItem('ctp_upd')||'null')}catch(e){}
  if(!u||!u.html)return;
@@ -409,6 +409,7 @@ html.kbopen .modal{padding-bottom:var(--kbh,260px)}
 html.kbopen .modal{padding-bottom:var(--kbh,260px)}
 html.kbopen dialog{max-height:calc(90vh - var(--kbh,260px));margin-bottom:var(--kbh,260px)}
 dialog input[type=color]{width:64px;height:38px;padding:0;border:2px solid var(--pn2);border-radius:8px;background:none}
+.m3badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#ffb020;color:#111;font-size:12px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 5px;box-shadow:0 2px 8px #0008;pointer-events:none}
 .rgrow{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:nowrap;width:100%}
 .rgrow>span{flex:0 0 150px;font-weight:700;font-size:14px}
 .rgrow b{flex:0 0 54px;text-align:right;font-size:13px;color:var(--ac)}
@@ -417,9 +418,11 @@ dialog input[type=color]{width:64px;height:38px;padding:0;border:2px solid var(-
 @media(max-width:520px){.rgrow>span{flex-basis:108px;font-size:13px}.rgrow b{flex-basis:44px;font-size:12px}.box .rg>span{flex-basis:98px;font-size:13px}.box .rg b{flex-basis:46px}.box .rg input{height:30px}}
 @media(max-width:1150px){header{gap:10px;padding:0 1.2vw}#nw{display:none}.logo{font-size:clamp(18px,2.4vw,28px)}#clk>[data-ic]{--is:32px}#clk small{font-size:10px}.rb{width:48px;height:48px}.rb [data-ic]{--is:48%}#mpV{width:56px}#mpPc{min-width:30px;font-size:12px}#mpVol{gap:4px}#mp button{width:46px;height:46px}#mp{padding-left:clamp(52px,4.6vw,72px);gap:8px}}
 @media(max-width:960px){#mpVol{display:none}#bn{flex-basis:44%}}
-@media(max-width:860px){header{gap:8px}.logo{font-size:20px}}@media(max-width:740px){#clk{display:none}}
+@media(max-width:900px){header{gap:6px}header .vl{display:none}.rb{width:42px;height:42px}.rb [data-ic]{--is:46%}}
+@media(max-width:860px){header{gap:6px}.logo{font-size:20px}}@media(max-width:740px){#clk{display:none}}
 @media(max-width:700px){.logo span,.logo u{display:none}header{gap:6px;padding:0 8px}.rb{width:42px;height:42px}.rb [data-ic]{--is:46%}}
 @media(max-width:600px){header{gap:6px;padding:0 8px}.logo{font-size:16px;gap:6px}.logo span,.logo u,.vl,#clk,#nw{display:none}.rb{width:40px;height:40px}.rb [data-ic]{--is:46%}#imza span{max-width:70%}}
+@media(max-width:480px){.logo{display:none}header{gap:4px;padding:0 4px}.rb{width:40px;height:40px}}
 @media(max-aspect-ratio:1/1){#side{gap:6px}}
 @media(max-aspect-ratio:1/1) and (max-width:600px){#pl{height:28vh}#mt button{min-height:48px}#q{height:42px}#cats button{min-height:36px}#pg button{min-height:38px}}
 
@@ -434,6 +437,7 @@ dialog input[type=color]{width:64px;height:38px;padding:0;border:2px solid var(-
  <span class="sp"></span>
  <button class="rb" id="bSr" title="Ara"><i data-ic="search"></i></button>
  <button class="rb" id="bUp" title="Kanal listesini güncelle"><i data-ic="refresh"></i></button>
+ <button class="rb" id="bM3u" title="Kendi listem (M3U)"><i data-ic="m3u"></i><span class="m3badge" id="m3Badge"></span></button>
  <button class="rb" id="bSv" title="Ekran koruyucu ayarları"><i data-ic="pic"></i></button>
  <button class="rb" id="bTh" title="Tema değiştir"><i data-ic="palette"></i></button>
  <button class="rb" id="bDg" title="Bildirimler ve hata raporu"><i data-ic="bell"></i><em class="dot"></em></button>
@@ -547,11 +551,12 @@ dialog input[type=color]{width:64px;height:38px;padding:0;border:2px solid var(-
 </dialog>
 
 <dialog id="dM3u"><h3>📋 Kendi kanal listem (M3U)</h3>
+ <div class="note" id="m3Stat" style="color:var(--ac);font-weight:700"></div>
  <label>M3U adresi (GitHub bağlantısı olabilir) <input type="text" id="mUrl2" placeholder="https://raw.githubusercontent.com/…/liste.m3u"></label>
  <label>veya M3U metnini buraya yapıştırın <textarea id="mTx2" placeholder="#EXTM3U ..."></textarea></label>
- <div class="row"><button id="m3Kb">⌨ Klavye</button></div>
+ <div class="row"><button id="m3Kb">⌨ Klavye</button><button id="m3Count">🔢 Sayan</button></div>
  <div class="note" id="m3Msg" style="color:var(--mt)"></div>
- <div class="row"><button id="m3Add" class="on">Kaydet ve yükle</button><button id="m3Del">Listeyi sil</button><button id="m3Fav">Bu listeden eklenen favorileri sil</button><button id="m3Close">Kapat</button></div>
+ <div class="row"><button id="m3Add" class="on">Kaydet ve yükle</button><button id="m3Del">🧹 Temizle</button><button id="m3Fav">Bu listeden eklenen favorileri sil</button><button id="m3Close">Kapat</button></div>
 </dialog>
 
 <div class="modal" id="svSet"><div class="box wide">
@@ -611,7 +616,7 @@ dialog input[type=color]{width:64px;height:38px;padding:0;border:2px solid var(-
 <script>
 (function(){
 'use strict';
-var VER='2026.12.23.02',$=function(i){return document.getElementById(i)};
+var VER='2026.12.23.03',$=function(i){return document.getElementById(i)};
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var TR_M3U='https://iptv-org.github.io/iptv/countries/tr.m3u';
 var TR_M3U_ALT='https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tr.m3u';
@@ -622,6 +627,7 @@ var CATS=['Tümü','Haber','Spor','Sinema','Çocuk','Dizi','Müzik','Belgesel','
 
 /* ---------- depolama ---------- */
 var IP={search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',gear:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',bell:'<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4z" fill="currentColor"/><path d="M10 21a2 2 0 004 0"/>',full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',wifi:'<path d="M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0"/><circle cx="12" cy="20" r="1.3" fill="currentColor"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" fill="currentColor"/>',tv:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/>',radio:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l11-5"/><circle cx="8.5" cy="14" r="2.2"/><path d="M14 12.5h4M14 16h4"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z" fill="currentColor"/>',hist:'<path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',prev:'<path d="M6 5v14"/><path d="M20 5L9 12l11 7z" fill="currentColor"/>',next:'<path d="M18 5v14"/><path d="M4 5l11 7L4 19z" fill="currentColor"/>',pause:'<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6"/>',cc:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 10a2.5 2.5 0 100 4M17 10a2.5 2.5 0 100 4"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4zM12 3v5M20 9.5l-4.5 1M17.5 19l-3.3-4.5M6.5 19l3.3-4.5M4 9.5l4.5 1"/>',note:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 6.3"/><path d="M20 4v7h-7"/>',palette:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".8" fill="currentColor"/><circle cx="12" cy="7.5" r=".8" fill="currentColor"/><circle cx="15.5" cy="10" r=".8" fill="currentColor"/><circle cx="10" cy="15" r=".8" fill="currentColor"/>',pic:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/>'};
+IP.m3u='<path d="M4 6h11M4 12h11M4 18h7"/><path d="M18 8v9M13.5 12.5h9"/>';
 function ic(n){return'<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(IP[n]||'')+'</svg>'}
 function fillIcons(){Array.prototype.forEach.call(document.querySelectorAll('[data-ic]'),function(e){e.innerHTML=ic(e.dataset.ic)})}
 function ld(k,d){try{var s=localStorage.getItem('ctp_'+k);return s==null?d:JSON.parse(s)}catch(e){return d}}
@@ -1283,21 +1289,25 @@ $('sPrev').onclick=function(){readSet();if($('dSet').open)$('dSet').close();svSh
 $('sRst').onclick=function(){if(!ask('Tüm ayarlar varsayılana dönecek.','r'))return;try{localStorage.removeItem('ctp_set');localStorage.removeItem('ctp_saver')}catch(e){}location.reload()};
 
 /* ---- kendi M3U listem ---- */
-function customDone(a){custom=a;sv('custom',custom);mode='tv';cat='Listem';$('q').value='';$('q').placeholder=HINT.tv;rp=false;aview=null;fview=null;mres=[];rres=[];mq='';mbusy=false;build();render();$('list').scrollTop=0;toast(a.length+' yayın eklendi.')}
+function m3BadgeUpd(){var b=$('m3Badge'),n=custom.length;if(b){b.textContent=n>99?'99+':String(n);b.style.display=n?'inline-flex':'none'}var bt=$('bM3u');if(bt)bt.title='Kendi listem (M3U)'+(n?' · '+n+' kanal':'');if($('m3Stat'))$('m3Stat').textContent='Kişisel listem: '+n+' kanal'}
+function customDone(a){custom=a;sv('custom',custom);mode='tv';cat='Listem';$('q').value='';$('q').placeholder=HINT.tv;rp=false;aview=null;fview=null;mres=[];rres=[];mq='';mbusy=false;build();render();$('list').scrollTop=0;toast(a.length+' kanal yüklendi.');m3BadgeUpd()}
 function addM3U(u,t,btn,msgEl){
  u=(u||'').trim();t=(t||'').trim();
  if(!u&&!t){toast('Bir M3U adresi yazın veya metin yapıştırın.');if(msgEl)msgEl.textContent='Bir M3U adresi yazın veya metin yapıştırın.';return}
- if(t){try{var a=mergeAlt(parseM3U(t,'custom'));if(!a.length){toast('Listede geçerli yayın bulunamadı.');if(msgEl)msgEl.textContent='Listede geçerli yayın bulunamadı.';return}customDone(a);if(msgEl)msgEl.textContent='✅ '+a.length+' yayın eklendi.'}catch(e){toast('Liste okunamadı.');if(msgEl)msgEl.textContent='Liste okunamadı: '+e.message}return}
+ if(t){try{var a=mergeAlt(parseM3U(t,'custom'));if(!a.length){toast('Listede geçerli yayın bulunamadı.');if(msgEl)msgEl.textContent='Listede geçerli yayın bulunamadı.';return}customDone(a);if(msgEl)msgEl.textContent='✅ '+a.length+' kanal yüklendi. Kişisel listem: '+a.length+' kanal.'}catch(e){toast('Liste okunamadı.');if(msgEl)msgEl.textContent='Liste okunamadı: '+e.message}return}
  var url=toRaw(u);if(!safeUrl(url)){toast('Adres http:// veya https:// ile başlamalı.');if(msgEl)msgEl.textContent='Adres http:// veya https:// ile başlamalı.';return}
  if(btn)btn.disabled=true;if(msgEl)msgEl.textContent='Liste indiriliyor…';
- fetchT(url,25000).then(function(r){return r.text()}).then(function(txt){var a=mergeAlt(parseM3U(txt,'custom'));if(!a.length){toast('Listede geçerli yayın bulunamadı.');if(msgEl)msgEl.textContent='Listede geçerli yayın bulunamadı. M3U biçimini (#EXTINF) kontrol edin.';return}customDone(a);if(msgEl)msgEl.textContent='✅ '+a.length+' yayın eklendi.'}).catch(function(e){log('ağ','M3U: '+e.message);toast('Liste indirilemedi: '+e.message);if(msgEl)msgEl.textContent='Liste alınamadı ('+e.message+'). Adresi ve bağlantıyı kontrol edin.'}).then(function(){if(btn)btn.disabled=false})}
-function removeCustom(){if(!custom.length){toast('Silinecek kişisel liste yok.');return}if(!ask('Kişisel liste silinecek.','d'))return;custom=[];sv('custom',custom);favs=favs.filter(function(id){return id.indexOf('custom:')!==0});sv('favs',favs);if(cat==='Listem')cat='Tümü';build();toast('Liste silindi.');if($('m3Msg'))$('m3Msg').textContent='Liste silindi.'}
+ fetchT(url,25000).then(function(r){return r.text()}).then(function(txt){var a=mergeAlt(parseM3U(txt,'custom'));if(!a.length){toast('Listede geçerli yayın bulunamadı.');if(msgEl)msgEl.textContent='Listede geçerli yayın bulunamadı. M3U biçimini (#EXTINF) kontrol edin.';return}customDone(a);if(msgEl)msgEl.textContent='✅ '+a.length+' kanal yüklendi. Kişisel listem: '+a.length+' kanal.'}).catch(function(e){log('ağ','M3U: '+e.message);toast('Liste indirilemedi: '+e.message);if(msgEl)msgEl.textContent='Liste alınamadı ('+e.message+'). Adresi ve bağlantıyı kontrol edin.'}).then(function(){if(btn)btn.disabled=false})}
+function removeCustom(){if(!custom.length){toast('Silinecek kişisel liste yok.');return}if(!ask('Kişisel liste silinecek.','d'))return;custom=[];sv('custom',custom);favs=favs.filter(function(id){return id.indexOf('custom:')!==0});sv('favs',favs);if(cat==='Listem')cat='Tümü';build();toast('Liste silindi.');if($('m3Msg'))$('m3Msg').textContent='Liste silindi.';m3BadgeUpd()}
 function cleanCustomFavs(){var n=favs.length;favs=favs.filter(function(id){return id.indexOf('custom:')!==0});sv('favs',favs);render();toast((n-favs.length)+' favori temizlendi.')}
-function openM3uDlg(){if($('m3Msg'))$('m3Msg').textContent=custom.length?'✅ Kayıtlı liste: '+custom.length+' kanal.':'Kayıtlı liste yok.';if($('mUrl2'))$('mUrl2').value='';if($('mTx2'))$('mTx2').value='';$('dM3u').showModal()}
+function m3SayResult(n,label){if($('m3Msg'))$('m3Msg').textContent='🔢 '+label+'.';if($('m3Stat'))$('m3Stat').textContent='Kişisel listem: '+custom.length+' kanal · Sayılan: '+n+' kanal';toast(label)}
+function m3CountNow(){var t=$('mTx2')?$('mTx2').value.trim():'',u=$('mUrl2')?$('mUrl2').value.trim():'';if(!t&&!u){m3SayResult(custom.length,'Kişisel listemde '+custom.length+' kanal var');return}if(t){try{var a=mergeAlt(parseM3U(t,'custom'));m3SayResult(a.length,'Metindeki kanal sayısı: '+a.length)}catch(e){if($('m3Msg'))$('m3Msg').textContent='Liste okunamadı: '+e.message}return}var url=toRaw(u);if(!safeUrl(url)){toast('Adres http:// veya https:// ile başlamalı.');return}if($('m3Count'))$('m3Count').disabled=true;if($('m3Msg'))$('m3Msg').textContent='Kanal sayısı hesaplanıyor…';fetchT(url,20000).then(function(r){return r.text()}).then(function(txt){var a=mergeAlt(parseM3U(txt,'custom'));m3SayResult(a.length,'Adresteki kanal sayısı: '+a.length)}).catch(function(e){if($('m3Msg'))$('m3Msg').textContent='Sayılamadı: '+e.message}).then(function(){if($('m3Count'))$('m3Count').disabled=false})}
+function m3ClearAll(){var had=custom.length;if($('mUrl2'))$('mUrl2').value='';if($('mTx2'))$('mTx2').value='';if(had){custom=[];sv('custom',custom);favs=favs.filter(function(id){return id.indexOf('custom:')!==0});sv('favs',favs);if(cat==='Listem')cat='Tümü';build()}if($('m3Msg'))$('m3Msg').textContent=had?('🧹 Temizlendi. '+had+' kanal kaldırıldı.'):'🧹 Alanlar temizlendi.';m3BadgeUpd();toast(had?'Kişisel liste temizlendi.':'Alanlar temizlendi.')}
+function openM3uDlg(){if($('m3Msg'))$('m3Msg').textContent=custom.length?'✅ Kayıtlı liste: '+custom.length+' kanal.':'Kayıtlı liste yok.';if($('m3Stat'))$('m3Stat').textContent='Kişisel listem: '+custom.length+' kanal';if($('mUrl2'))$('mUrl2').value='';if($('mTx2'))$('mTx2').value='';$('dM3u').showModal()}
 $('mAdd').onclick=function(){addM3U($('mUrl').value,$('mTx').value,$('mAdd'),null)};
 $('mDel').onclick=removeCustom;$('mFav').onclick=cleanCustomFavs;
 $('m3Add').onclick=function(){addM3U($('mUrl2').value,$('mTx2').value,$('m3Add'),$('m3Msg'))};
-$('m3Del').onclick=removeCustom;$('m3Fav').onclick=cleanCustomFavs;
+$('m3Del').onclick=m3ClearAll;$('m3Fav').onclick=cleanCustomFavs;$('m3Count').onclick=m3CountNow;$('bM3u').onclick=openM3uDlg;
 $('m3Close').onclick=function(){$('dM3u').close()};
 $('m3Kb').onclick=function(){kbT=$('mUrl2');kbOpen(kbT)};
 $('dM3u').addEventListener('click',function(e){if(e.target===this)this.close()});
@@ -1354,7 +1364,7 @@ kb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
  else{kbEdit(caps?k.toLocaleUpperCase('tr'):k);if(caps){caps=false;kbBuild()}}});
 
 /* ---------- başlangıç ---------- */
-fillIcons();ppUi(false);$('ver').textContent='v'+VER;
+fillIcons();ppUi(false);$('ver').textContent='v'+VER;m3BadgeUpd();
 if($('errRep'))$('errRep').onclick=function(){$('bDg').click()};
 if($('errReload'))$('errReload').onclick=function(){location.reload()};
 if($('errClose'))$('errClose').onclick=function(){$('errbar').hidden=true};
